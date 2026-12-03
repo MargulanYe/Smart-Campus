@@ -63,3 +63,21 @@ test("AC6: invalid inputs return understandable feedback", () => {
     assert.ok(r.message.length > 0);
   }
 });
+
+test("Issue #2: 121 minutes is rejected with a message stating the 120-minute limit", () => {
+  const r = checkAvailability(req({ duration: 121 }), NOW, campus());
+  assert.strictEqual(r.available, false);
+  assert.ok(r.message.includes("120"), "message should mention the 120-minute limit");
+  assert.ok(r.message.includes("121"), "message should echo the entered value");
+});
+
+test("Issue #2: 120 minutes (boundary) is still accepted", () => {
+  const r = checkAvailability(req({ duration: 120 }), NOW, campus());
+  assert.strictEqual(r.available, true);
+});
+
+test("Issue #2: 0 minutes is rejected with a message stating the limit", () => {
+  const r = checkAvailability(req({ duration: 0 }), NOW, campus());
+  assert.strictEqual(r.available, false);
+  assert.ok(r.message.includes("120"));
+});
