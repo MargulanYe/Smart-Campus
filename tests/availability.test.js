@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { checkAvailability } = require("../src/availability");
+const { checkAvailability, MAX_DURATION } = require("../src/availability");
 const data = require("../src/data");
 
 const NOW = new Date("2030-01-01T08:00:00");
@@ -80,4 +80,22 @@ test("Issue #2: 0 minutes is rejected with a message stating the limit", () => {
   const r = checkAvailability(req({ duration: 0 }), NOW, campus());
   assert.strictEqual(r.available, false);
   assert.ok(r.message.includes("120"));
+});
+test("Review: 121 minutes returns the full expected message", () => {
+  const r = checkAvailability(req({ duration: 121 }), NOW, campus());
+  assert.strictEqual(
+    r.message,
+    `Duration must be greater than 0 and at most ${MAX_DURATION} minutes. You entered 121.`
+  );
+});
+
+test("Review: non-integer duration 60.5 is rejected with a clear message", () => {
+  const r = checkAvailability(req({ duration: 60.5 }), NOW, campus());
+  assert.strictEqual(r.available, false);
+  assert.ok(r.message.includes("60.5"));
+});
+
+test("Review: message limit matches MAX_DURATION", () => {
+  const r = checkAvailability(req({ duration: MAX_DURATION + 1 }), NOW, campus());
+  assert.ok(r.message.includes(String(MAX_DURATION)));
 });
