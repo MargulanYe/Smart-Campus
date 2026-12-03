@@ -34,7 +34,7 @@
       return result(false, "Start time must be in the future.");
     }
     if (!Number.isInteger(duration) || duration <= 0 || duration > MAX_DURATION) { // AC2, AC6
-      return result(false, "Invalid duration.");
+      return result(false, `Duration must be greater than 0 and at most ${MAX_DURATION} minutes. You entered ${duration}.`);
     }
     if (campus.blockedRooms.includes(room)) {             // AC4
       return result(false, "Room is blocked and unavailable.");
