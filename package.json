@@ -1,0 +1,7 @@
+{
+  "name": "smart-campus",
+  "version": "1.0.0",
+  "description": "Smart Campus Room Availability Checker (practice project, fictional data)",
+  "scripts": { "test": "node --test tests/availability.test.js" },
+  "license": "UNLICENSED"
+}
